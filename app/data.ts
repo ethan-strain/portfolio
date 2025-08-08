@@ -29,16 +29,16 @@ type SocialLink = {
 
 export const PROJECTS: Project[] = [
   {
-    name: 'Motion Primitives Pro',
+    name: 'Amazon - AI Review Detector',
     description:
-      'Advanced components and templates to craft beautiful websites.',
+      'MSU Capstone working as the lead ML engineer planning/implementing/refining a full-stack deliverable.',
     link: 'https://pro.motion-primitives.com/',
     video:
       'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/newProfileItem/d898be8a-7037-4c71-af0c-8997239b050d.mp4?_a=DATAdtAAZAA0',
     id: 'project1',
   },
   {
-    name: 'Motion Primitives',
+    name: 'Business Owner - Frontend/Branding/E-Commerce',
     description: 'UI kit to make beautiful, animated interfaces.',
     link: 'https://motion-primitives.com/',
     video:
@@ -49,12 +49,20 @@ export const PROJECTS: Project[] = [
 
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
-    company: 'Reglazed Studio',
-    title: 'CEO',
-    start: '2024',
+    company: 'Pretty Jane L.L.C.',
+    title: 'Co-Founder & Technical Director',
+    start: '2020',
     end: 'Present',
-    link: 'https://ibelick.com',
+    link: 'https://www.prettyjaneband.com/',
     id: 'work1',
+  },
+  {
+    company: 'Freelance',
+    title: 'Front-end Developer',
+    start: '2023',
+    end: 'Present',
+    link: 'https://github.com/ethan-strain',
+    id: 'work2',
   },
   {
     company: 'Freelance',
@@ -62,16 +70,9 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     start: '2022',
     end: '2024',
     link: 'https://ibelick.com',
-    id: 'work2',
-  },
-  {
-    company: 'Freelance',
-    title: 'Front-end Developer',
-    start: '2017',
-    end: 'Present',
-    link: 'https://ibelick.com',
     id: 'work3',
   },
+  
 ]
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -106,7 +107,7 @@ export const BLOG_POSTS: BlogPost[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     label: 'Github',
-    link: 'https://github.com/ibelick',
+    link: 'https://github.com/ethan-strain',
   },
   {
     label: 'Twitter',
@@ -118,7 +119,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: 'Instagram',
-    link: 'https://www.instagram.com/ibelick',
+    link: 'https://www.instagram.com/ethann.strain/',
   },
 ]
 

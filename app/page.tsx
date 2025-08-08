@@ -1,5 +1,9 @@
 'use client'
-import { motion } from 'motion/react'
+import ethanHero from '@/public/ethan-hero.png'
+import ethanHero2 from '@/public/me_black_and_white.png'
+import Image from 'next/image'
+import Noise from '@/components/blocks/Animations/Noise/Noise'
+import { motion, AnimatePresence } from 'motion/react'
 import { XIcon } from 'lucide-react'
 import { Spotlight } from '@/components/ui/spotlight'
 import { Magnetic } from '@/components/ui/magnetic'
@@ -12,6 +16,8 @@ import {
 } from '@/components/ui/morphing-dialog'
 import Link from 'next/link'
 import { AnimatedBackground } from '@/components/ui/animated-background'
+import { ProgressiveBlur } from '@/components/motion-primitives/progressive-blur'
+import MetaBalls from '@/components/blocks/Animations/MetaBalls/MetaBalls'
 import {
   PROJECTS,
   WORK_EXPERIENCE,
@@ -19,6 +25,12 @@ import {
   EMAIL,
   SOCIAL_LINKS,
 } from './data'
+import SolarSystem from '@/components/motion-primitives/solar-system'
+import TrueFocus from '@/components/blocks/TextAnimations/TrueFocus/TrueFocus'
+import TextPressure from '@/components/blocks/TextAnimations/TextPressure/TextPressure'
+import { useState } from 'react'
+
+
 
 const VARIANTS_CONTAINER = {
   hidden: { opacity: 0 },
@@ -124,6 +136,27 @@ function MagneticSocialLink({
 }
 
 export default function Personal() {
+  const [imageSrc, setImageSrc] = useState(ethanHero)
+
+  const handleWordChange = (word: string) => {
+    // Normalize the word (e.g., remove emoji or punctuation)
+    // const cleaned = word.toLowerCase().replace(/[^a-z]/gi, '')
+    console.log(word)
+    switch (word) {
+      case 'Developer_by_☀️':
+        console.log("switched to innocent young ethan")
+        setImageSrc(ethanHero2)
+        break
+      case 'Musician_by_🌑':
+        console.log("switched to rockstar ethan")
+        setImageSrc(ethanHero)
+        break
+      default:
+        setImageSrc(ethanHero2)
+        break
+    }
+  }
+
   return (
     <motion.main
       className="space-y-24"
@@ -135,11 +168,64 @@ export default function Personal() {
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <div className="flex-1">
-          <p className="text-zinc-600 dark:text-zinc-400">
-            Focused on creating intuitive and performant web experiences.
-            Bridging the gap between design and development.
-          </p>
+        <div className="flex w-full items-center justify-between px-8 py-12">
+
+          {/* 📄 Left: Text */}
+          <div className="max-w-full text-left pr-12">
+            <TrueFocus 
+              sentence="Developer_by_☀️ Musician_by_🌑"
+              manualMode={true}
+              blurAmount={5}
+              borderColor="text-zinc-600 dark:text-zinc-400"
+              animationDuration={.5}
+              pauseBetweenAnimations={2}
+              onWordChange={handleWordChange}
+            />
+            
+            <button className="mt-20 text-sm px-4 py-3 rounded-xl border-2 border-transparent bg-zinc-800 text-white font-semibold shadow-md transition-all duration-300 ease-in-out hover:bg-green-600 hover:text-white hover:border-green-600 hover:shadow-[0_0_20px_rgba(34,197,94,0.5)] hover:scale-105">
+              Available for new projects
+            </button>
+          </div>
+
+            {/* 🧬 Background animation */}
+            <div className="absolute inset-0 -z-10 -translate-y-[10px] -translate-x-[-100px] opacity-5">
+              <MetaBalls
+                color="#ffffff"
+                cursorBallColor="#ffffff"
+                cursorBallSize={1}
+                ballCount={50}
+                animationSize={32}
+                enableMouseInteraction={false}
+                enableTransparency={true}
+                hoverSmoothness={0.05}
+                clumpFactor={1}
+                speed={0.3}
+              />
+            </div>
+          {/* 🧠 Right: Image + Background Effect */}
+          <div className="relative flex-shrink-0 w-[220px] sm:w-[300px] aspect-[22/35]">
+
+            {/* 🧍 Hero image */}
+            <AnimatePresence mode="wait">
+  <motion.div
+    key={imageSrc.src} // ensures re-animation on src change
+    initial={{ opacity: 0, filter: "blur(4px)" }}
+    animate={{ opacity: 1, filter: "blur(0px)" }}
+    exit={{ opacity: 0, filter: "blur(4px)" }}
+    transition={{ duration: 0.2 }}
+    className="w-full h-full"
+  >
+    <Image
+      src={imageSrc}
+      alt="Hero"
+      className="w-full h-full object-contain"
+      fill // or use width/height if preferred
+      priority
+    />
+  </motion.div>
+</AnimatePresence>
+          </div>
+
         </div>
       </motion.section>
 
@@ -147,7 +233,23 @@ export default function Personal() {
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <h3 className="mb-5 text-lg font-medium">Selected Projects</h3>
+        
+        <div className='relative w-[40%] h-[175px] flex items-center justify-center mx-auto mb-[-80px]'>
+          <TextPressure
+            text="Projects"
+            flex={true}
+            alpha={false}
+            stroke={false}
+            width={true}
+            weight={true}
+            italic={true}
+            textColor="#ffffff"
+            strokeColor="#ff0000"
+            minFontSize={24}
+            className='text-lg font-bold'
+          />
+        </div>
+
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {PROJECTS.map((project) => (
             <div key={project.name} className="space-y-2">
@@ -169,6 +271,15 @@ export default function Personal() {
               </div>
             </div>
           ))}
+        </div>
+      </motion.section>
+
+      <motion.section
+        variants={VARIANTS_SECTION}
+        transition={TRANSITION_SECTION}
+      >
+        <div className='mb-[-200px] mt-[-200px]'>
+          <SolarSystem />
         </div>
       </motion.section>
 
